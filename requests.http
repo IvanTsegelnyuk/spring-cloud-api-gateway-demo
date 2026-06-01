@@ -1,0 +1,36 @@
+### Login as user
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "user",
+  "password": "password"
+}
+
+### Preview order
+GET http://localhost:8080/orders/preview?productId=p-100&quantity=2
+Authorization: Bearer {{accessToken}}
+
+### Create order
+POST http://localhost:8080/orders
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "productId": "p-100",
+  "quantity": 2
+}
+
+### Login as admin
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin"
+}
+
+### Admin endpoint
+GET http://localhost:8080/orders/admin
+Authorization: Bearer {{adminToken}}
+
